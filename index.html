@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Prevent zoom/scaling on mobile -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#1a1a2e" />
+  <title>ECHOES — A Mini RPG</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================== START SCREEN ===================== -->
+  <div id="screen-start" class="screen active">
+    <div class="start-content">
+      <div class="game-logo">
+        <div class="logo-icon">✦</div>
+        <h1 class="logo-title">ECHOES</h1>
+        <p class="logo-sub">A Mini RPG</p>
+      </div>
+      <div class="start-prompt blink">— Touch to Begin —</div>
+      <div class="start-footer">v1.0 · Mobile RPG Demo</div>
+    </div>
+  </div>
+
+  <!-- ===================== OVERWORLD SCREEN ===================== -->
+  <div id="screen-overworld" class="screen">
+    <!-- Game canvas: tile map renders here -->
+    <canvas id="canvas-overworld"></canvas>
+
+    <!-- HUD: player info shown during exploration -->
+    <div id="hud">
+      <div id="hud-name">Kael</div>
+      <div id="hud-hp">
+        <span class="hud-label">HP</span>
+        <div class="hud-bar-wrap"><div id="hud-hp-bar" class="hud-bar hp"></div></div>
+      </div>
+    </div>
+
+    <!-- D-pad touch controls -->
+    <div id="dpad">
+      <button class="dpad-btn" id="btn-up"    data-dir="up">▲</button>
+      <button class="dpad-btn" id="btn-left"  data-dir="left">◀</button>
+      <button class="dpad-btn" id="btn-right" data-dir="right">▶</button>
+      <button class="dpad-btn" id="btn-down"  data-dir="down">▼</button>
+    </div>
+
+    <!-- Overworld dialogue box (for narrative messages) -->
+    <div id="overworld-dialog" class="dialog-box hidden">
+      <p id="overworld-dialog-text"></p>
+    </div>
+  </div>
+
+  <!-- ===================== BATTLE SCREEN ===================== -->
+  <div id="screen-battle" class="screen">
+    <!-- Enemy display area -->
+    <div id="battle-enemy-area">
+      <canvas id="canvas-enemy"></canvas>
+      <div id="enemy-name-label">???</div>
+    </div>
+
+    <!-- Battle info panel -->
+    <div id="battle-info">
+      <!-- Enemy HP bar -->
+      <div class="battle-bar-row">
+        <span class="battle-label" id="enemy-name">GLOOMFANG</span>
+        <div class="battle-bar-wrap"><div id="enemy-hp-bar" class="hud-bar hp"></div></div>
+        <span class="battle-hp-text" id="enemy-hp-text">30/30</span>
+      </div>
+      <!-- Player HP bar -->
+      <div class="battle-bar-row">
+        <span class="battle-label">KAEL</span>
+        <div class="battle-bar-wrap"><div id="player-hp-bar" class="hud-bar hp"></div></div>
+        <span class="battle-hp-text" id="player-hp-text">50/50</span>
+      </div>
+    </div>
+
+    <!-- Battle dialogue box -->
+    <div id="battle-dialog" class="dialog-box">
+      <p id="battle-dialog-text">A wild GLOOMFANG appears!</p>
+    </div>
+
+    <!-- Battle action buttons -->
+    <div id="battle-actions">
+      <button class="battle-btn" id="btn-attack">⚔ ATTACK</button>
+      <button class="battle-btn" id="btn-defend">🛡 DEFEND</button>
+      <button class="battle-btn" id="btn-run">💨 RUN</button>
+    </div>
+  </div>
+
+  <!-- ===================== GAMEOVER SCREEN ===================== -->
+  <div id="screen-gameover" class="screen">
+    <div class="start-content">
+      <div class="game-logo">
+        <div class="logo-icon">💀</div>
+        <h1 class="logo-title">FALLEN</h1>
+        <p class="logo-sub">Your light fades...</p>
+      </div>
+      <div class="start-prompt blink" id="btn-retry">— Touch to Try Again —</div>
+    </div>
+  </div>
+
+  <!-- ===================== VICTORY SCREEN ===================== -->
+  <div id="screen-victory" class="screen">
+    <div class="start-content">
+      <div class="game-logo">
+        <div class="logo-icon">⭐</div>
+        <h1 class="logo-title">VICTORY</h1>
+        <p class="logo-sub" id="victory-msg">GLOOMFANG was defeated!</p>
+      </div>
+      <div class="start-prompt blink" id="btn-continue">— Touch to Continue —</div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
